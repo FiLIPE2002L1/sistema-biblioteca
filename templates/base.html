@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Biblioteca</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; background: #f5f5f5; color: #222; }
+        nav { margin-bottom: 30px; }
+        nav a { margin-right: 15px; text-decoration: none; color: #2c3e50; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background: #2c3e50; color: white; }
+        form.formulario { background: white; padding: 20px; border-radius: 6px; margin-top: 20px; max-width: 400px; }
+        input, select { padding: 8px; margin: 5px 0 15px 0; width: 100%; box-sizing: border-box; }
+        button { background: #2c3e50; color: white; border: none; padding: 10px 18px; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #1a252f; }
+        button.excluir { background: #c0392b; padding: 5px 10px; font-size: 0.85em; }
+        button.excluir:hover { background: #922b21; }
+        .flash { padding: 10px; border-radius: 4px; margin-bottom: 15px; }
+        .flash.sucesso { background: #d4edda; color: #155724; }
+        .flash.erro { background: #f8d7da; color: #721c24; }
+        h1 { color: #2c3e50; }
+    </style>
+</head>
+<body>
+    <h1>📚 Sistema de Biblioteca</h1>
+    <nav>
+        <a href="{{ url_for('index') }}">Início</a>
+        <a href="{{ url_for('livros') }}">Livros</a>
+        <a href="{{ url_for('usuarios') }}">Usuários</a>
+        <a href="{{ url_for('emprestimos') }}">Empréstimos</a>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for categoria, mensagem in messages %}
+                <div class="flash {{ categoria }}">{{ mensagem }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block conteudo %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>Registrar empréstimo</h2>
+<form class="formulario" method="POST">
+    <label>Usuário</label>
+    <select name="id_usuario" required>
+        <option value="">Selecione...</option>
+        {% for usuario in usuarios %}
+        <option value="{{ usuario[0] }}">{{ usuario[1] }}</option>
+        {% endfor %}
+    </select>
+    <label>Livro</label>
+    <select name="id_livro" required>
+        <option value="">Selecione...</option>
+        {% for livro in livros %}
+        <option value="{{ livro[0] }}">{{ livro[1] }} (disponíveis: {{ livro[3] }})</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Emprestar</button>
+</form>
+
+<h2>Empréstimos</h2>
+<table>
+    <tr><th>ID</th><th>Usuário</th><th>Livro</th><th>Emprestado em</th><th>Devolução</th><th>Status</th><th></th></tr>
+    {% for emp in emprestimos %}
+    <tr>
+        <td>{{ emp[0] }}</td>
+        <td>{{ emp[1] }}</td>
+        <td>{{ emp[2] }}</td>
+        <td>{{ emp[3].strftime('%d/%m/%Y') }}</td>
+        <td>{{ emp[4].strftime('%d/%m/%Y') if emp[4] else "Em aberto" }}</td>
+        <td>{{ emp[5] }}</td>
+        <td>
+            {% if emp[5] != "DEVOLVIDO" %}
+            <form method="POST" action="{{ url_for('devolver_route', id_emprestimo=emp[0]) }}">
+                <button type="submit">Devolver</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
